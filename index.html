@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Will You Be My Valentine? ♡</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffccd5 0%, #ffb6c1 40%, #ff9ec1 70%, #ff85a2 100%);
+      font-family: 'Georgia', 'Times New Roman', serif;
+      color: #4b2e3a;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    #main-screen {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 35px 25px;
+      max-width: 90%;
+      width: 680px;
+      background: rgba(255, 245, 247, 0.88);
+      border-radius: 36px;
+      backdrop-filter: blur(16px);
+      border: 2px solid #ffb6c1;
+      box-shadow: 0 15px 50px rgba(255, 105, 180, 0.3);
+      transition: all 0.8s ease;
+    }
+
+    h1 {
+      font-size: 3.9rem;
+      color: #ff69b4;
+      text-shadow: 3px 3px 12px rgba(255,105,180,0.4);
+      margin: 15px 0 25px;
+      line-height: 1.05;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      animation: softGlow 7s ease-in-out infinite;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 90px;
+      margin: 55px 0 45px;
+      flex-wrap: wrap;
+      transition: all 0.6s ease;
+    }
+
+    button {
+      font-size: 1.8rem;
+      font-weight: bold;
+      padding: 18px 75px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      font-family: Georgia, serif;
+      letter-spacing: 1px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #yes {
+      color: white;
+      background: linear-gradient(135deg, #ff85a2, #ff69b4);
+      border: 2px solid #ff1493;
+      transform: translateY(-6px) scale(1);
+    }
+
+    #yes:hover {
+      transform: translateY(-12px) scale(1.08);
+      box-shadow: 0 18px 30px rgba(255,105,180,0.6);
+    }
+
+    #no {
+      color: #c71585;
+      background: #ffd1dc;
+      border: 3px solid #ff85a2;
+      transform: translateY(-4px) scale(1);
+      opacity: 1;
+      transition: all 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 1.5s ease;
+    }
+
+    #no:hover {
+      background: #ffc0cb;
+      transform: translateY(-10px) scale(1.07);
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .heart {
+      position: absolute;
+      animation: fall linear infinite;
+      opacity: 0.85;
+      color: #ff69b4;
+    }
+
+    @keyframes fall {
+      0%   { transform: translateY(-180px) rotate(0deg); }
+      100% { transform: translateY(130vh) rotate(2160deg); }
+    }
+
+    @keyframes softGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.93; transform: scale(1.045); }
+    }
+
+    .message {
+      font-size: 2.2rem;
+      color: #c71585;
+      margin: 35px 0 25px;
+      min-height: 100px;
+      text-shadow: 1px 1px 6px rgba(255,255,255,0.8);
+      transition: all 0.75s ease;
+    }
+
+    #success-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #ffe4e1 0%, #ffb6c1 50%, #ff9ec1 100%);
+      color: #4b2e3a;
+      text-align: center;
+      padding: 30px 15px;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    #success-screen h1 {
+      font-size: 5.2rem;
+      margin: 25px 0 15px;
+      color: #ff69b4;
+      text-shadow: 4px 4px 15px rgba(255,105,180,0.5);
+      animation: softGlow 5s infinite;
+    }
+
+    .scroll-container {
+      position: relative;
+      width: 92%;
+      max-width: 640px;
+      margin: 60px auto;
+      perspective: 1400px;
+      cursor: pointer;
+    }
+
+    .scroll {
+      background: #fffdf0;
+      border: 5px solid #d4a373;
+      border-radius: 60% 60% 20px 20px / 80% 80% 25px 25px;
+      box-shadow: 
+        0 20px 50px rgba(0,0,0,0.35),
+        inset 0 15px 40px rgba(212,163,115,0.3),
+        inset 0 -12px 30px rgba(0,0,0,0.2);
+      padding: 100px 45px 30px; /* less bottom padding when closed */
+      font-size: 1.65rem;
+      line-height: 1.95;
+      color: #5c2d3f;
+      text-align: left;
+      height: 140px; /* even tighter roll – looks more closed */
+      overflow: hidden;
+      position: relative;
+      transform-origin: top center;
+      transition: height 2.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                  transform 2.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                  box-shadow 2.4s ease, border-radius 2.4s ease;
+      opacity: 0.97;
+    }
+
+    .scroll.open {
+      height: auto;
+      max-height: 78vh;
+      overflow-y: auto;
+      transform: scale(1.05) rotateX(2deg);
+      border-radius: 24px;
+      box-shadow: 0 40px 100px rgba(255,105,180,0.55);
+      padding: 70px 55px 60px;
+    }
+
+    .scroll .content-wrapper {
+      opacity: 0;
+      transform: translateY(80px) scale(0.92); /* start lower & smaller */
+      transition: opacity 1.5s ease 0.9s, transform 1.8s cubic-bezier(0.22, 0.81, 0.01, 0.99) 0.9s;
+      pointer-events: none; /* prevent interaction until open */
+    }
+
+    .scroll.open .content-wrapper {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .couple-img {
+      display: block;
+      width: 80%;
+      max-width: 380px;
+      margin: 0 auto 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(255,105,180,0.4);
+      border: 3px solid #ffb6c1;
+    }
+
+    .scroll::before {
+      content: "";
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90px;
+      height: 90px;
+      background: radial-gradient(circle at 30% 30%, #ff85a2, #ff69b4 40%, transparent 70%);
+      border-radius: 50%;
+      box-shadow: 0 0 40px #ff69b4, inset 0 0 20px #ffb6c1;
+      z-index: 1;
+      opacity: 0.7;
+    }
+
+    .scroll::after {
+      content: "Tap to Unroll Our Love ♡";
+      position: absolute;
+      top: 30px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 2.3rem;
+      color: #c71585;
+      font-weight: bold;
+      text-shadow: 2px 2px 8px rgba(199,21,133,0.6);
+      transition: opacity 1.2s ease;
+      z-index: 2;
+    }
+
+    .scroll.open::after {
+      opacity: 0;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 18px #ff69b4, 0 0 35px #ffb6c1;
+      pointer-events: none;
+      animation: sparkleAnim 2.4s ease-out forwards;
+      opacity: 0;
+    }
+
+    @keyframes sparkleAnim {
+      0% { transform: scale(0) translate(0,0); opacity: 1; }
+      50% { transform: scale(2.1) translate(var(--dx), var(--dy)); opacity: 0.97; }
+      100% { transform: scale(0.8) translate(var(--dx), calc(var(--dy) - 260px)); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 3.2rem; }
+      .buttons { gap: 45px; flex-direction: column; } /* better mobile spacing */
+      button { padding: 16px 80px; font-size: 1.6rem; }
+      .scroll { font-size: 1.45rem; padding: 90px 35px 20px; height: 120px; }
+      .scroll.open { padding: 60px 40px 50px; }
+      .scroll::after { font-size: 2rem; }
+      .couple-img { width: 90%; max-width: 320px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hearts" id="heartsContainer"></div>
+
+<audio id="bgm" loop preload="metadata">
+  <source src="hehe.mp3" type="audio/mpeg">
+</audio>
+
+<div id="main-screen">
+  <h1>Will you be<br>my Valentine? ♡</h1>
+
+  <div class="message" id="msg">My heart beats only for your yes... 💕</div>
+
+  <div class="buttons">
+    <button id="yes">Yes, forever ♡</button>
+    <button id="no">No</button>
+  </div>
+</div>
+
+<div id="success-screen">
+  <h1>Yes!! My love 🩷✨</h1>
+
+  <div class="scroll-container" id="scrollContainer">
+    <div class="scroll" id="letterContent">
+      <div class="content-wrapper">
+        <img src="araymo.jpg" alt="Our cute moment ♡" class="couple-img">
+        <!-- Cute pink aesthetic hug with floating hearts – perfect valentine vibe -->
+        
+        <p>To my baby,</p>
+        <p>Thank you for saying yes to be my valentine! I know marami tayong kinakaharap na problems ngayon, hindi sa'tin, kung hindi sa buhay, pero gusto ko parin i-celebrate etong valentines ng kasama ka.</p>
+        <p>Hindi man magarbo, hindi man ano sa plano natin, pero I know na magiging unforgettable tong valentines na to, hindi dahil sa hirap kung hindi dahil sa saya.</p>
+        <p>Thank you for being mine. Here's to endless cuddles, shared secrets, forehead kisses, and a lifetime painted in our favorite shade of love. I love you so much baby!</p>
+        <p>Forever yours, in this life and every one after,<br>Your baby ♡</p>
+      </div>
+    </div>
+  </div>
+
+  <p style="font-size:1.7rem; margin:50px 20px; color:#c71585; font-weight:bold;">Tap the rolled scroll above to unroll & read our love story + see our pic ♡</p>
+</div>
+
+<script>
+const noMessages = [
+  "Wait... really? 🥺💕",
+  "My heart just fluttered... are you sure?",
+  "One more chance? Pretty please?",
+  "I'm blushing so hard right now...",
+  "Pink roses are wilting without your yes 🌸",
+  "You make my heart skip every time I see you",
+  "Please... you're my favorite person",
+  "I only want to make you happy ♡",
+  "Last soft plea... say yes?",
+  "I'll wait forever if that's what it takes 💗"
+];
+
+let noCount = 0;
+const fadeAfter = 7;
+
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const msg = document.getElementById("msg");
+const mainScreen = document.getElementById("main-screen");
+const successScreen = document.getElementById("success-screen");
+const letterContent = document.getElementById("letterContent");
+const bgm = document.getElementById("bgm");
+
+noBtn.addEventListener("click", () => {
+  noCount++;
+
+  msg.textContent = noCount < noMessages.length ? noMessages[noCount - 1] : "Please... my heart can't take more 🥺";
+
+  const intensity = 38 + noCount * 10;
+  const rx = (Math.random() - 0.5) * intensity;
+  const ry = (Math.random() - 0.5) * intensity;
+  noBtn.style.transform = `translate(${rx}px, ${ry}px) translateY(-4px) scale(1)`;
+  noBtn.offsetHeight;
+  noBtn.style.transition = "transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1)";
+
+  const scale = 1 + noCount * 0.3;
+  const extraPad = noCount * 15;
+  yesBtn.style.transform = `scale(${scale}) translateY(-${8 + noCount * 4.5}px)`;
+  yesBtn.style.padding = `${22 + extraPad}px ${90 + extraPad * 1.7}px`;
+  yesBtn.style.fontSize = `${1.85 + noCount * 0.18}rem`;
+
+  spawnHearts(7);
+  spawnSparkles(14);
+
+  if (noCount >= fadeAfter) {
+    noBtn.style.opacity = "0";
+    noBtn.style.pointerEvents = "none";
+    // Final hype on yes
+    yesBtn.style.transform = `scale(1.9) translateY(-18px)`;
+    yesBtn.style.boxShadow = `0 25px 60px rgba(255,105,180,0.7)`;
+  }
+});
+
+yesBtn.addEventListener("click", () => {
+  mainScreen.style.display = "none";
+  successScreen.style.display = "block";
+
+  bgm.volume = 0.3;
+  bgm.muted = false;
+  bgm.play().catch(() => {
+    successScreen.addEventListener('click', () => bgm.play(), {once: true});
+  });
+
+  for (let i = 0; i < 240; i++) {
+    setTimeout(spawnSparkles, i * 30, 8 + Math.random()*8);
+  }
+  heartExplosion();
+  spawnHearts(45);
+});
+
+letterContent.addEventListener("click", () => {
+  letterContent.classList.toggle("open");
+  if (letterContent.classList.contains("open")) {
+    spawnSparkles(45);
+  }
+});
+
+function spawnHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = Math.random() > 0.5 ? "💗" : "💕";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 10 + 11) + "s";
+  heart.style.fontSize = (Math.random() * 4.5 + 2.5) + "rem";
+  document.getElementById("heartsContainer").appendChild(heart);
+  setTimeout(() => heart.remove(), 20000);
+}
+
+function heartExplosion() {
+  for (let i = 0; i < 180; i++) { // slightly less for perf
+    setTimeout(spawnHeart, i * 25);
+  }
+}
+
+function spawnHearts(count) {
+  for (let i = 0; i < count; i++) spawnHeart();
+}
+
+function spawnSparkles(count = 1) {
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement("div");
+    s.className = "sparkle";
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.top = Math.random() * 100 + "vh";
+    s.style.setProperty("--dx", (Math.random() - 0.5) * 500 + "px");
+    s.style.setProperty("--dy", (Math.random() - 0.5) * 500 + "px");
+    s.style.animationDuration = (Math.random() * 2.2 + 1.4) + "s";
+    s.style.animationDelay = Math.random() * 0.8 + "s";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 4500);
+  }
+}
+
+// Initial vibe
+setInterval(spawnHeart, 1200);
+setInterval(() => spawnHearts(5), 8000); // less frequent
+for (let i = 0; i < 40; i++) spawnHeart();
+spawnSparkles(30);
+</script>
+
+</body>
+</html>
